@@ -1,0 +1,7 @@
+id,text,file,node,lineNumber
+line:yuuka_001,"Yuuka: Oh, who's there in my garden? Are you enjoying yourself with the beauty of these flowers?",F:\Lbol\Projects\TrukeGun\Resources\yarn\YuukaGarden.yarn,Main,10
+line:yuuka_002,"Yuuka: Surely you did not stomp on any of them, right?",F:\Lbol\Projects\TrukeGun\Resources\yarn\YuukaGarden.yarn,Main,11
+line:opt_run,"Run. Lose {0} HP, gain |{1}|.",F:\Lbol\Projects\TrukeGun\Resources\yarn\YuukaGarden.yarn,Main,14
+line:yuuka_003,(You get hit by some danmaku while running away.),F:\Lbol\Projects\TrukeGun\Resources\yarn\YuukaGarden.yarn,Main,17
+line:opt_apologize,"Apologize. Lose {0} <sprite=""Point"" name=""Power"">, gain a random Exhibit.",F:\Lbol\Projects\TrukeGun\Resources\yarn\YuukaGarden.yarn,Main,20
+line:yuuka_004,Yuuka: Good. I'm glad some people here are still respectful.,F:\Lbol\Projects\TrukeGun\Resources\yarn\YuukaGarden.yarn,Main,22

@@ -1,0 +1,422 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TrukeGun</name>
+    </assembly>
+    <members>
+        <member name="T:TrukeGun.Source.Guns.Pieces.BulletEventType">
+            <summary>
+            Bullet event types that modify bullet behavior over time
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.Speed">
+            <summary>
+            Modifies Bullet Speed
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.Angle">
+            <summary>
+            Modifies bullet angle/direction
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.Acceleration">
+            <summary>
+            Modifies acceleration
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.AccelerationAngle">
+            <summary>
+            Modifies acceleration angle
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.Homing">
+            <summary>
+            Aims toward target.
+            If its event mode is 1 (transition), then it will instantly snap to the target.
+            Use the special homing method for it.
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.BounceReflect">
+            <summary>
+            Bounces off screen boundaries (mirror reflection). Does not bounce off the wall on the opposite side of the shooter.
+            If its event mode is 1, it will aim towards the target at reflection instead.
+            Use special bouncing method for it.
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.BounceCardinal">
+            <summary>
+            Bounces to cardinal directions at boundaries (hitting the bottom changes its angle straight up). Does not bounce off the wall on the opposite side of the shooter.
+            If its event mode is 1, it will aim towards the target at reflection.
+            Use special bouncing method for it.
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.PositionX">
+            <summary>
+            Directly changes X position
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.PositionY">
+            <summary>
+            Directly changes Y position
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.ScaleUniform">
+            <summary>
+            Changes both X and Y scale
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.ScaleY">
+            <summary>
+            Changes Y scale only
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.ScaleX">
+            <summary>
+            Changes X scale only
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.MoveForward">
+            <summary>
+            Moves forward in bullet's direction
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.MovePerpendicular">
+            <summary>
+            Moves perpendicular to bullet's direction
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.MoveAccAngleForward">
+            <summary>
+            Moves forward in AccAngle direction.
+            Used for bullets that want to have a different direction to its sprite compared to its actual movement direction.
+            For example, spinning objects.
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.MoveAccAnglePerpendicular">
+            <summary>
+            Moves perpendicular to AccAngle direction
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.BulletEventType.Huali">
+            <summary>
+            Custom sine-based movement. Ignores duration.
+            </summary>
+        </member>
+        <member name="T:TrukeGun.Source.Guns.Pieces.EventMode">
+            <summary>
+            Event calculation mode (affects how EventNumber is applied)
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.EventMode.Add">
+            <summary>
+            Add EventNumber directly over duration
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.EventMode.Transition">
+            <summary>
+            Transition from current value to EventNumber
+            </summary>
+        </member>
+        <member name="F:TrukeGun.Source.Guns.Pieces.EventMode.Multiply">
+            <summary>
+            Multiply current value by EventNumber over duration
+            </summary>
+        </member>
+        <member name="T:TrukeGun.Source.Guns.Pieces.BulletPieceEvent">
+            <summary>
+            Represents a single bullet event
+            </summary>
+        </member>
+        <member name="T:TrukeGun.Source.Guns.Pieces.BulletEventBuilder">
+            <summary>
+            Builder class for constructing bullet events
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.Add(TrukeGun.Source.Guns.Pieces.BulletPieceEvent)">
+            <summary>
+            Adds a preconstructed event
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.Add(TrukeGun.Source.Guns.Pieces.BulletEventType,System.Single,System.Int32,System.Int32,TrukeGun.Source.Guns.Pieces.EventMode)">
+            <summary>
+            Adds an event with constant values (no group/way variation)
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.Add(TrukeGun.Source.Guns.Pieces.BulletEventType,System.Single[][],System.Int32[][],System.Int32[][],TrukeGun.Source.Guns.Pieces.EventMode)">
+            <summary>
+            Adds an event with custom matrices for start, duration, and value
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.AddComplex(TrukeGun.Source.Guns.Pieces.BulletEventType,System.Single,System.Single,System.Single,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,TrukeGun.Source.Guns.Pieces.EventMode)">
+            <summary>
+            Adds an event with matrix builders for more complex patterns
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.AddHoming(System.Int32,System.Int32,System.Single,System.Boolean)">
+            <summary>
+            Adds a homing event (targets the enemy/player).
+            Turn rate must be 0 for snap to target to work.
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.AddBounce(System.Int32,System.Int32,System.Boolean,System.Boolean)">
+            <summary>
+            Add a bounce event.
+            </summary>
+            <param name="startTime"></param>
+            <param name="bounceCount">BROKEN. How many times the bullets will bounce. Does not currently work properly due to a bug in the game.
+            Technically can work for cardinal if it's high enough but you'll have to test it since it can be inconsistent.
+            Keep at 0 otherwise.</param>
+            <param name="useCardinalDirections"></param>
+            <param name="aimAtTargetOnBounce">If true, will aim at target on the bullets' last bounce.</param>
+            <returns></returns>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.Clear">
+            <summary>
+            Clears all events
+            </summary>
+        </member>
+        <member name="P:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.Count">
+            <summary>
+            Gets the number of events
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.BulletEventBuilder.ApplyEvents(LBoL.ConfigData.PieceConfig,TrukeGun.Source.Guns.Pieces.BulletEventBuilder)">
+            <summary>
+            Applies all events to a PieceConfig
+            </summary>
+        </member>
+        <member name="T:TrukeGun.Source.Guns.Pieces.EventPatterns">
+            <summary>
+            Pre-configured event patterns for common use cases
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.EventPatterns.Accelerate(System.Int32,System.Single,System.Int32)">
+            <summary>
+            Bullet accelerates over time
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.EventPatterns.Decelerate(System.Int32,System.Single,System.Int32)">
+            <summary>
+            Bullet decelerates over time
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.EventPatterns.StopAndReverse(System.Int32,System.Int32)">
+            <summary>
+            Bullet comes to a stop, then reverses direction
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.EventPatterns.Curve(System.Int32,System.Single,System.Int32)">
+            <summary>
+            Bullet curves in a direction
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.EventPatterns.Grow(System.Int32,System.Single,System.Int32)">
+            <summary>
+            Bullet grows over time
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Source.Guns.Pieces.EventPatterns.Shrink(System.Int32,System.Single,System.Int32)">
+            <summary>
+            Bullet shrinks over time
+            </summary>
+        </member>
+        <member name="M:TrukeGun.Config.TrukeGunDefaultConfig.DefaultID(LBoLEntitySideloader.Entities.EntityDefinition)">
+            <summary>
+            Removes the Def at the end of the entity (class name) to get the ID. 
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="F:TrukeGun.ImageLoader.TrukeImageLoader.effectParent">
+            <summary>
+            Stores the parent for effect objects
+            </summary>
+        </member>
+        <member name="F:TrukeGun.ImageLoader.TrukeImageLoader.effectObjects">
+            <summary>
+            Stores each effect
+            </summary>
+        </member>
+        <member name="T:TrukeGun.ImageLoader.TrukeImageLoader.EffectHider">
+            <summary>
+            This class moves the local position of an effect object to 0.
+            In the basegame, effects are stored as prefabs in the game files. So they can just be loaded from there.
+            However, we can't just store prefabs in here. We need to create a game object in the scene for effects to copy from.
+            But if we do that, then the image will just appear jarringly in the middle of the screen.
+            Trying to disable the object or its sprite will just make it not work or appear when using the effect.
+            Trying to change the position immediately after spawning doesnt work, because the game will set its position to 0 anyway.
+            Therefore, we need to delay the repositioning by 1 frame.
+            HOWEVER, doing just that will make the effect be offset whenever it is spawned in.
+            But! Its offset seems to be determined by its *local* position.
+            Therefore, the workaround I found was to make a parent object, offset that, 
+            and then make the effect objects be children to it with a local pos of 0.
+            </summary>
+        </member>
+        <member name="M:Truke.Source.GunName.TrukePieceTemplate.GetDefaultGunConfig">
+            <summary>
+            This default config is the same config as in ShootW gun.
+            Many values use a 2D array. This array is essentially a 4x2 matrix, as anything higher will give an error. 
+            This matrix which is put inside the code through a method called "ArrayCalculate".
+            I'll split each element of the matrix into X1Y1, X2Y2, X3Y3, X4Y4
+            X1 determines the base value.
+            X2 is a linear growth multiplier.
+            X3 is a quadratic growth multiplier.
+            X4 changes the value depending on the wayID of the bullet, rather than the groupID.
+            the Y for each, is just a randomizer. It changes the value in a range anywhere between -Y to +Y
+            So the final center angle becomes, assuming groupID is N, and wayID is M:
+            X1 + X2 * N + X3 * N * N + X4 * M (The Xs here are changed by the Y randomizer)
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:BulletMatrixHelper">
+            <summary>
+            Helper class for creating array matrices used in bullet pattern calculations.
+            These matrices follow the pattern: base + growth * groupID + growth2 * groupID² + wayGrowth * wayID
+            Each row can have an optional random range: [value, randomRange]
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.Matrix(System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single)">
+            <summary>
+            Creates a float matrix for properties like angle, speed, position, etc.
+            </summary>
+            <param name="baseValue">Starting value (Row 0)</param>
+            <param name="baseRandom">Random range for base value</param>
+            <param name="perGroup">Linear growth per group (Row 1)</param>
+            <param name="perGroupRandom">Random range for linear growth</param>
+            <param name="perGroupSquared">Quadratic growth per group (Row 2)</param>
+            <param name="perGroupSquaredRandom">Random range for quadratic growth</param>
+            <param name="perWay">Linear growth per way/bullet (Row 3)</param>
+            <param name="perWayRandom">Random range for way growth</param>
+        </member>
+        <member name="M:BulletMatrixHelper.MatrixInt(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Creates an integer matrix for properties like Life, Color, Way counts, etc.
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.Way(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Creates a Way matrix (2x2 max) for calculating bullet counts per group.
+            Formula: (X1 + Random(-X2, X2)) + ((Y1 + Random(-Y2, Y2)) * groupID)
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.AddRow(System.Collections.Generic.List{System.Single[]},System.Single,System.Single)">
+            <summary>
+            Adds a value-random pair row to the matrix.
+            </summary>
+            <param name="rows"></param>
+            <param name="value"></param>
+            <param name="random"></param>
+        </member>
+        <member name="M:BulletMatrixHelper.IsZeroRow(System.Single[])">
+            <summary>
+            Is this array filled with zeros?
+            </summary>
+            <param name="row"></param>
+            <returns></returns>
+        </member>
+        <member name="M:BulletMatrixHelper.Constant(System.Single)">
+            <summary>
+            Constant value (no growth or randomness)
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.ConstantInt(System.Int32)">
+            <summary>
+            Constant integer value
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.Random(System.Single,System.Single)">
+            <summary>
+            Value with random range
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.RandomInt(System.Int32,System.Int32)">
+            <summary>
+            Integer value with random range
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.LinearSpread(System.Single,System.Single)">
+            <summary>
+            Linear spread across groups: value increases by perGroup each group
+            Example: LinearSpread(0, 10) → Group 0: 0, Group 1: 10, Group 2: 20
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.WaySpread(System.Single,System.Single)">
+            <summary>
+            Linear spread across ways: value increases by perWay each bullet
+            Example: WaySpread(0, 5) → Bullet 0: 0, Bullet 1: 5, Bullet 2: 10
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.Zero">
+            <summary>
+            Creates an empty/zero matrix
+            </summary>
+        </member>
+        <member name="M:BulletMatrixHelper.ZeroInt">
+            <summary>
+            Creates an empty/zero integer matrix
+            </summary>
+        </member>
+        <member name="T:BulletColor">
+            <summary>
+            Color IDs for bullet effects. Colors 1-12 represent hues around the color wheel.
+            </summary>
+        </member>
+        <member name="T:ColorMode">
+            <summary>
+            Color distribution modes for multi-bullet patterns
+            </summary>
+        </member>
+        <member name="T:BulletColorHelper">
+            <summary>
+            Helper class for creating color matrices used for the color variable in the piece configs.
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.Constant(BulletColor)">
+            <summary>
+            Single constant color for all bullets
+            </summary>
+            <param name="color">The color ID to use</param>
+        </member>
+        <member name="M:BulletColorHelper.CycleByGroup(BulletColor[])">
+            <summary>
+            Colors cycle through a palette based on group index
+            Example: CycleByGroup(Red, Orange, Yellow) 
+            → Group 0: Red, Group 1: Orange, Group 2: Yellow, Group 3: Red, etc.
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.CycleByWay(BulletColor[])">
+            <summary>
+            Colors cycle through a palette based on way/bullet index within each group
+            Example: CycleByWay(Red, Blue, Green)
+            → Bullet 0: Red, Bullet 1: Blue, Bullet 2: Green, Bullet 3: Red, etc.
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.RandomPerBullet(BulletColor[])">
+            <summary>
+            Each bullet randomly picks a color from the provided colors
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.RainbowByGroup">
+            <summary>
+            Creates a rainbow gradient cycling by group
+            Uses all 12 colors from the color wheel
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.RainbowByWay">
+            <summary>
+            Creates a rainbow gradient cycling by way/bullet index
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.CompletelyRandom">
+            <summary>
+            All bullets use random hues (special color ID 14)
+            </summary>
+        </member>
+        <member name="M:BulletColorHelper.RandomFromPalette">
+            <summary>
+            All bullets use random curated palette colors (special color ID 15)
+            </summary>
+        </member>
+    </members>
+</doc>

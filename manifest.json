@@ -1,0 +1,7 @@
+{
+  "name": "Truth Nuke Spellcard",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "Replaces bullets in spellcards with the TRUE image. So you can truth nuke your enemies.",
+  "dependencies": [ "BepInEx-BepInExPack-5.4.2100", "TeamNeo-Sideloader-0.9.7849"]
+}

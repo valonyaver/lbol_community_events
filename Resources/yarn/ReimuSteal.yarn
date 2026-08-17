@@ -1,0 +1,28 @@
+﻿title: Main
+---
+<<declare $goldGain = 0>>
+<<declare $reimuOpponent = "">>
+<<setAdventureImage "">>
+<<lEnemyName Reimu>>
+You find a bag of rich money on the side of the road, but before you can take it— #line:reimu_001
+<<lEnemyName Reimu>>
+Reimu: "Yes! This will fund the shrine for months!" #line:reimu_002
+<<lEnemyName Reimu>>
+Reimu: "Hey, what are you looking at? Finders keepers!" #line:reimu_003
+-> Fight Reimu for the bag of money. Trigger a fight, gain {$goldGain} <sprite="Point" name="Gold">. #line:opt_fight
+    <<lEnemyName Reimu>>
+    Reimu: "You're assaulting a religious figure! This won't go unpunished!" #line:reimu_004
+    <<crossfadeAdventureImage "" 0.6>>
+    <<bgmElite>>
+    <<battle {$reimuOpponent} false>>
+    <<bgmStage>>
+    <<setVisible true>>
+    <<lEnemyName Reimu>>
+    Reimu: "Ugh, fine. I didn't even need the money." #line:reimu_005
+    <<gainMoney {$goldGain}>>
+-> Let Reimu go. #line:opt_letgo
+    <<lEnemyName Reimu>>
+    Reimu: "Ehehe! This will be considered a donation from the gods!" #line:reimu_006
+    (Reimu flies away.) #line:reimu_007
+<<stop>>
+===

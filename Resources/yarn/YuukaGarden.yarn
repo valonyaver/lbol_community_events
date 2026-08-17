@@ -1,0 +1,26 @@
+title: Main
+---
+<<declare $hpLoss = 0>>
+<<declare $powerLoss = 0>>
+<<declare $cardReward = "">>
+<<declare $exhibitReward = "">>
+<<setAdventureImage "">>
+<<enemyTitle Yuuka>>
+<<lEnemyName Yuuka>>
+Yuuka: Oh, who's there in my garden? Are you enjoying yourself with the beauty of these flowers? #line:yuuka_001
+<<lEnemyName Yuuka>>
+Yuuka: Surely you did not stomp on any of them, right? #line:yuuka_002
+<<optionCard 1 {$cardReward}>>
+<<optionRandomExhibit 2 {$exhibitReward}>>
+-> Run. Lose {$hpLoss} HP, gain |{getCardName($cardReward)}|. #line:opt_run
+    <<setAdventureImage "_angry">>
+    (You get hit by some danmaku while running away.) #line:yuuka_003
+    <<damage {$hpLoss}>>
+    <<gainCards {$cardReward}>>
+-> Apologize. Lose {$powerLoss} <sprite="Point" name="Power">, gain a random Exhibit. #line:opt_apologize
+    <<lEnemyName Yuuka>>
+    Yuuka: Good. I'm glad some people here are still respectful. #line:yuuka_004
+    <<losePower {$powerLoss}>>
+    <<gainExhibit {$exhibitReward}>>
+<<stop>>
+===

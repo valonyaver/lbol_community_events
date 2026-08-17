@@ -1,0 +1,6 @@
+line:yuuka_001: "Oh, who's there in my garden? Are you enjoying yourself with the beauty of these flowers?"
+line:yuuka_002: "Surely you did not stomp on any of them, right?"
+line:yuuka_003: (You get hit by some danmaku while running away.)
+line:yuuka_004: "Good. I'm glad some people here are still respectful."
+line:opt_run: "Run. Lose {0} HP, gain |{1}|."
+line:opt_apologize: "Apologize. Lose {0} <sprite=\"Point\" name=\"Power\">, gain a random Exhibit."
