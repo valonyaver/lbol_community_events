@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using LBoL.Base;
 using LBoL.ConfigData;
 using LBoLEntitySideloader.Entities;
-using lbol_community_events;
+using CommunityEventsMod;
 using UnityEngine;
 using static LBoLEntitySideloader.Entities.EnemyGroupTemplate;
 
-namespace lbol_community_events.Config
+namespace CommunityEventsMod.Config
 {
-    public sealed class lbol_community_eventsDefaultConfig
+    public sealed class DefaultConfig
     {
         /// <summary>
         /// Removes the Def at the end of the entity (class name) to get the ID. 

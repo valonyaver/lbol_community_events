@@ -9,9 +9,9 @@ using System.Text;
 using UnityEngine;
 using YamlDotNet.RepresentationModel;
 
-namespace lbol_community_events.Source.Adventures
+namespace CommunityEventsMod.Source.Adventures
 {
-    public sealed class lbol_community_eventsLocalization
+    public sealed class CommunityEventsModLocalization
     {
         public static string Adventure = "Adventure";
         public static string EnemiesUnit = "EnemyUnit";

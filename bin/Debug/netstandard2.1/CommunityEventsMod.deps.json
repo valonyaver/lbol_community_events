@@ -7,7 +7,7 @@
   "targets": {
     ".NETStandard,Version=v2.1": {},
     ".NETStandard,Version=v2.1/": {
-      "TrukeGun/1.0.0": {
+      "CommunityEventsMod/1.0.0": {
         "dependencies": {
           "BepInEx.Analyzers": "1.0.8",
           "BepInEx.Core": "5.4.21",
@@ -39,7 +39,7 @@
           "Untitled.ConfigDataBuilder.Base": "0.0.0.0"
         },
         "runtime": {
-          "TrukeGun.dll": {}
+          "CommunityEventsMod.dll": {}
         }
       },
       "BepInEx.Analyzers/1.0.8": {},
@@ -1210,7 +1210,7 @@
     }
   },
   "libraries": {
-    "TrukeGun/1.0.0": {
+    "CommunityEventsMod/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

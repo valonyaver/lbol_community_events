@@ -18,25 +18,24 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using TMPro;
-using lbol_community_events.Source.Adventures;
-using lbol_community_events.Source.Patching;
+using CommunityEventsMod.Source.Adventures;
 using UnityEngine;
 
 
-namespace lbol_community_events
+namespace CommunityEventsMod
 {
-    [BepInPlugin(lbol_community_events.PInfo.GUID, lbol_community_events.PInfo.Name, lbol_community_events.PInfo.version)]
+    [BepInPlugin(CommunityEventsMod.PInfo.GUID, CommunityEventsMod.PInfo.Name, CommunityEventsMod.PInfo.version)]
     [BepInDependency(LBoLEntitySideloader.PluginInfo.GUID, BepInDependency.DependencyFlags.HardDependency)]
     [BepInProcess("LBoL.exe")]
     public class BepinexPlugin : BaseUnityPlugin
     {
 
-        private static readonly Harmony harmony = lbol_community_events.PInfo.harmony;
+        private static readonly Harmony harmony = CommunityEventsMod.PInfo.harmony;
 
         internal static BepInEx.Logging.ManualLogSource log;
 
         internal static IResourceSource embeddedSource = new EmbeddedSource(Assembly.GetExecutingAssembly());
-        internal static DirectorySource directorySource = new DirectorySource(lbol_community_events.PInfo.GUID, "");
+        internal static DirectorySource directorySource = new DirectorySource(CommunityEventsMod.PInfo.GUID, "");
 
 
         private void Awake()
@@ -51,13 +50,21 @@ namespace lbol_community_events
 
             harmony.PatchAll();
 
+            // Adds event to act 1
             StageTemplate.ModifyStage(nameof(BambooForest), stage =>
             {
                 stage.AdventurePool.Add(typeof(YuukaGarden), 1.2f); // (AdventureType, Weight)
+                
+                return stage;
+            });
+
+            // Adds event to act 3.
+            StageTemplate.ModifyStage(nameof(WindGodLake), stage =>
+            {
                 stage.AdventurePool.Add(typeof(ReimuSteal), 1.2f); // (AdventureType, Weight)
 
                 return stage;
-            }); 
+            });
         }
 
         private void OnDestroy()

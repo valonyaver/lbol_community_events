@@ -7,9 +7,9 @@ using LBoLEntitySideloader.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using lbol_community_events.Enemies.Template;
+using CommunityEventsMod.Enemies.Template;
 
-namespace lbol_community_events.Source.Adventures.LoreEnemies
+namespace CommunityEventsMod.Source.Adventures.LoreEnemies
 {
     public sealed class YuukaDef : LoreEnemyUnitTemplate
     {

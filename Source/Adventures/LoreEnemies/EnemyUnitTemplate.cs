@@ -3,20 +3,20 @@ using LBoL.ConfigData;
 using LBoLEntitySideloader;
 using LBoLEntitySideloader.Entities;
 using LBoLEntitySideloader.Resource;
-using lbol_community_events;
+using CommunityEventsMod;
 using System;
 using System.Collections.Generic;
-using lbol_community_events.Source.Adventures;
-using lbol_community_events.Config;
+using CommunityEventsMod.Source.Adventures;
+using CommunityEventsMod.Config;
 
 
-namespace lbol_community_events.Enemies.Template
+namespace CommunityEventsMod.Enemies.Template
 {
     public class LoreEnemyUnitTemplate : EnemyUnitTemplate
     {
         public override IdContainer GetId()
         {
-            return lbol_community_eventsDefaultConfig.DefaultID(this);
+            return Config.DefaultConfig.DefaultID(this);
         }
 
         public override EnemyUnitConfig MakeConfig()
@@ -26,7 +26,7 @@ namespace lbol_community_events.Enemies.Template
 
         public override LocalizationOption LoadLocalization()
         {
-            return lbol_community_eventsLocalization.EnemiesUnitBatchLoc.AddEntity(this);
+            return CommunityEventsModLocalization.EnemiesUnitBatchLoc.AddEntity(this);
         }
 
         public override Type TemplateType()

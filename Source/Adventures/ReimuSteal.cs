@@ -18,7 +18,7 @@ using System.Linq;
 using System.Text;
 using Yarn;
 
-namespace lbol_community_events.Source.Adventures
+namespace CommunityEventsMod.Source.Adventures
 {
     public sealed class ReimuStealDef : AdventureTemplate
     {
@@ -29,7 +29,7 @@ namespace lbol_community_events.Source.Adventures
 
         public override LocalizationOption LoadLocalization()
         {
-            return lbol_community_eventsLocalization.AdventuresBatchLoc.AddEntity(this);
+            return CommunityEventsModLocalization.AdventuresBatchLoc.AddEntity(this);
         }
 
         public override AdventureConfig MakeConfig()
